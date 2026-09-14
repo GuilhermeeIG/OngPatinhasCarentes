@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "AdotaPet Web API",
+    "description": "Coleção de testes da API REST AdotaPet Web (disciplina CJOWEB2 - Desenvolvimento Web 2).\n\nFluxo sugerido:\n1. Execute 'Autenticação > Login (ADMIN)' — o accessToken é salvo automaticamente na variável {{accessToken}}.\n2. As demais requisições protegidas já usam o Bearer Token herdado.\n\nUsuários de exemplo (senha 123456): admin@adotapet.com, protetor1@adotapet.com, adotante1@adotapet.com.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{accessToken}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Login (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('accessToken', body.accessToken);",
+                  "  pm.test('access token salvo', () => pm.expect(body.accessToken).to.be.a('string'));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin@adotapet.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": [ "{{baseUrl}}" ], "path": [ "auth", "login" ] }
+          }
+        },
+        {
+          "name": "Login (PROTETOR)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('accessToken', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"protetor1@adotapet.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": [ "{{baseUrl}}" ], "path": [ "auth", "login" ] }
+          }
+        },
+        {
+          "name": "Login (ADOTANTE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('accessToken', pm.response.json().accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"adotante1@adotapet.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": [ "{{baseUrl}}" ], "path": [ "auth", "login" ] }
+          }
+        },
+        {
+          "name": "Refresh token (cookie HttpOnly)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": [ "{{baseUrl}}" ], "path": [ "auth", "refresh" ] },
+            "description": "Usa o cookie refreshToken enviado no login (HttpOnly)."
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/auth/logout", "host": [ "{{baseUrl}}" ], "path": [ "auth", "logout" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuários",
+      "item": [
+        {
+          "name": "Criar usuário (POST - público)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Carlos Souza\",\n  \"email\": \"carlos@exemplo.com\",\n  \"password\": \"123456\",\n  \"phone\": \"(16) 99999-1234\",\n  \"type\": \"ADOTANTE\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/usuarios", "host": [ "{{baseUrl}}" ], "path": [ "usuarios" ] }
+          }
+        },
+        {
+          "name": "Usuário autenticado (GET /usuarios/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/usuarios/me", "host": [ "{{baseUrl}}" ], "path": [ "usuarios", "me" ] }
+          }
+        },
+        {
+          "name": "Listar usuários (GET - ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/usuarios", "host": [ "{{baseUrl}}" ], "path": [ "usuarios" ] }
+          }
+        },
+        {
+          "name": "Buscar usuário por id (GET - ADMIN)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/usuarios/1", "host": [ "{{baseUrl}}" ], "path": [ "usuarios", "1" ] }
+          }
+        },
+        {
+          "name": "Atualizar usuário (PUT - ADMIN)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"ONG Patinhas Carentes\",\n  \"email\": \"protetor1@adotapet.com\",\n  \"password\": \"123456\",\n  \"phone\": \"(16) 99999-0001\",\n  \"type\": \"PROTETOR\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/usuarios/1", "host": [ "{{baseUrl}}" ], "path": [ "usuarios", "1" ] }
+          }
+        },
+        {
+          "name": "Remover usuário (DELETE - ADMIN)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/usuarios/4", "host": [ "{{baseUrl}}" ], "path": [ "usuarios", "4" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Animais",
+      "item": [
+        {
+          "name": "Listar animais (GET - público)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/animais", "host": [ "{{baseUrl}}" ], "path": [ "animais" ] }
+          }
+        },
+        {
+          "name": "Buscar animal por id (GET - público)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/animais/1", "host": [ "{{baseUrl}}" ], "path": [ "animais", "1" ] }
+          }
+        },
+        {
+          "name": "Criar animal (POST - ADMIN/PROTETOR)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rex\",\n  \"species\": \"CACHORRO\",\n  \"breed\": \"SRD\",\n  \"age\": 3,\n  \"gender\": \"MACHO\",\n  \"size\": \"MEDIO\",\n  \"description\": \"Cao docil e brincalhao, resgatado das ruas.\",\n  \"vaccinated\": true,\n  \"neutered\": false,\n  \"guardian\": { \"id\": 1 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/animais", "host": [ "{{baseUrl}}" ], "path": [ "animais" ] }
+          }
+        },
+        {
+          "name": "Atualizar animal (PUT - ADMIN/PROTETOR)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Rex Atualizado\",\n  \"species\": \"CACHORRO\",\n  \"breed\": \"SRD\",\n  \"age\": 4,\n  \"gender\": \"MACHO\",\n  \"size\": \"MEDIO\",\n  \"description\": \"Atualizando a descricao do Rex.\",\n  \"status\": \"DISPONIVEL\",\n  \"vaccinated\": true,\n  \"neutered\": true,\n  \"guardian\": { \"id\": 1 }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/animais/1", "host": [ "{{baseUrl}}" ], "path": [ "animais", "1" ] }
+          }
+        },
+        {
+          "name": "Remover animal (DELETE - ADMIN/PROTETOR)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/animais/5", "host": [ "{{baseUrl}}" ], "path": [ "animais", "5" ] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Solicitações de Adoção",
+      "item": [
+        {
+          "name": "Criar solicitação (POST - ADOTANTE)",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"animal\": { \"id\": 2 },\n  \"applicant\": { \"id\": 3 },\n  \"message\": \"Tenho um quintal grande para o Thor correr!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/solicitacoes-adocao", "host": [ "{{baseUrl}}" ], "path": [ "solicitacoes-adocao" ] }
+          }
+        },
+        {
+          "name": "Listar solicitações (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/solicitacoes-adocao", "host": [ "{{baseUrl}}" ], "path": [ "solicitacoes-adocao" ] }
+          }
+        },
+        {
+          "name": "Buscar solicitação por id (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/solicitacoes-adocao/1", "host": [ "{{baseUrl}}" ], "path": [ "solicitacoes-adocao", "1" ] }
+          }
+        },
+        {
+          "name": "Atualizar status (PUT - ADMIN/PROTETOR)",
+          "request": {
+            "method": "PUT",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "\"APROVADA\""
+            },
+            "url": { "raw": "{{baseUrl}}/solicitacoes-adocao/1/status", "host": [ "{{baseUrl}}" ], "path": [ "solicitacoes-adocao", "1", "status" ] },
+            "description": "O corpo é o status como string JSON pura, ex.: \"APROVADA\", \"CONCLUIDA\", \"RECUSADA\"."
+          }
+        },
+        {
+          "name": "Cancelar solicitação (DELETE - ADOTANTE/ADMIN)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/solicitacoes-adocao/3", "host": [ "{{baseUrl}}" ], "path": [ "solicitacoes-adocao", "3" ] }
+          }
+        }
+      ]
+    }
+  ]
+}

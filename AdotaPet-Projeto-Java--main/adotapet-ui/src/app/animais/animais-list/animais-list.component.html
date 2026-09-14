@@ -1,0 +1,99 @@
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">Encontre um novo melhor amigo 🐶🐱</h1>
+    <p class="hero__subtitle">
+      Conheça os animais resgatados por protetores e ONGs e dê a eles um lar cheio de amor.
+    </p>
+  </div>
+</section>
+
+<div class="container main">
+
+  <div class="filters">
+    <input pInputText type="text" class="f-nome" placeholder="🔎 Nome do animal"
+      [(ngModel)]="filtroNome" (keyup.enter)="filtrar()">
+
+    <p-select [options]="especies" placeholder="Espécie (todas)" [showClear]="true"
+      [(ngModel)]="filtroEspecie"></p-select>
+
+    <p-select [options]="portes" placeholder="Porte (todos)" [showClear]="true"
+      [(ngModel)]="filtroPorte"></p-select>
+
+    <p-select [options]="situacoes" placeholder="Situação (todas)" [showClear]="true"
+      [(ngModel)]="filtroStatus"></p-select>
+
+    <button pButton type="button" label="Filtrar" icon="pi pi-search" (click)="filtrar()"></button>
+    <button pButton type="button" label="Limpar" severity="secondary" (click)="limpar()"></button>
+
+    <a pButton *ngIf="podeCadastrar()" label="Novo animal" icon="pi pi-plus"
+      severity="warn" routerLink="/animais/novo"></a>
+  </div>
+
+  <div class="grid">
+    <article class="card" *ngFor="let animal of animaisFiltrados">
+      <div class="card__media">{{ emoji(animal.species) }}</div>
+
+      <div class="card__body">
+        <div class="card__title">
+          <span>{{ animal.name }}</span>
+          <span class="badge" [ngClass]="statusClass(animal.status)">{{ statusLabel(animal.status) }}</span>
+        </div>
+
+        <div class="card__sub">
+          {{ especieLabel(animal.species) }}<span *ngIf="animal.breed"> · {{ animal.breed }}</span><span
+            *ngIf="animal.age != null"> · {{ animal.age }} ano(s)</span>
+        </div>
+
+        <p class="card__desc">{{ animal.description }}</p>
+
+        <div class="card__tags">
+          <span class="badge">{{ porteLabel(animal.size) }}</span>
+          <span class="badge">{{ animal.gender === 'MACHO' ? '♂ Macho' : '♀ Fêmea' }}</span>
+          <span class="badge badge--ok" *ngIf="animal.vaccinated">Vacinado</span>
+          <span class="badge badge--ok" *ngIf="animal.neutered">Castrado</span>
+        </div>
+
+        <div class="card__guardian" *ngIf="animal.guardian?.name">
+          Responsável: {{ animal.guardian.name }}
+        </div>
+
+        <div class="card__actions">
+          <button pButton *ngIf="podeAdotar(animal)" type="button" label="Adotar" icon="pi pi-heart"
+            severity="warn" size="small" (click)="abrirAdocao(animal)"></button>
+
+          <a pButton *ngIf="podeEditar(animal)" label="Editar" icon="pi pi-pencil"
+            severity="secondary" size="small" [routerLink]="['/animais', animal.id]"></a>
+
+          <button pButton *ngIf="podeExcluir(animal)" type="button" label="Excluir" icon="pi pi-trash"
+            severity="danger" [outlined]="true" size="small" (click)="confirmRemoval(animal)"></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty" *ngIf="animaisFiltrados.length === 0">
+    😿 Nenhum animal encontrado com esses filtros.
+  </div>
+
+</div>
+
+<p-dialog header="Solicitar adoção" [(visible)]="exibindoAdocao" [modal]="true"
+  [style]="{ width: '440px' }" [draggable]="false">
+  <div class="adopt" *ngIf="animalSelecionado">
+    <p class="adopt__title">
+      {{ emoji(animalSelecionado.species) }} Adotar {{ animalSelecionado.name }}
+    </p>
+    <p class="adopt__hint">Conte por que você é o lar ideal para esse pet.</p>
+
+    <textarea pTextarea rows="4" [(ngModel)]="mensagemAdocao" maxlength="300"
+      placeholder="Tenho um quintal grande e muito amor para dar..."></textarea>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton type="button" label="Cancelar" severity="secondary"
+      (click)="exibindoAdocao = false"></button>
+    <button pButton type="button" label="Enviar solicitação" icon="pi pi-send"
+      [disabled]="!mensagemAdocao || mensagemAdocao.trim().length < 5"
+      (click)="solicitarAdocao()"></button>
+  </ng-template>
+</p-dialog>

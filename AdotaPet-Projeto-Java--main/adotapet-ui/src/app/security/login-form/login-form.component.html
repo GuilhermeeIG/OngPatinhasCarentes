@@ -1,0 +1,47 @@
+<div class="container">
+  <form autocomplete="off" #f="ngForm" (ngSubmit)="login(user.value, password.value)">
+    <div class="p-grid p-fluid login">
+
+      <div class="p-col-12 title">
+        <span class="logo">🐾</span>
+        <h1>Adota<strong>Pet</strong></h1>
+        <p class="subtitle">Entre para adotar ou gerenciar animais.</p>
+      </div>
+
+      <div class="p-col-12" *ngIf="msg">
+        <div class="login-error">{{ msg }}</div>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <input pInputText type="email" name="user" placeholder="E-mail"
+            ngModel required #user>
+        </p>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <input pInputText type="password" name="password" placeholder="Senha"
+            ngModel required #password>
+        </p>
+      </div>
+
+      <div class="p-col-12">
+        <p>
+          <button pButton type="submit" label="Entrar" [disabled]="!f.valid"></button>
+        </p>
+        <a pButton severity="secondary" label="Cadastrar" routerLink="/usuarios/novo"></a>
+      </div>
+
+      <div class="p-col-12">
+        <div class="creds-hint">
+          <strong>Usuários de teste</strong> (senha <code>123456</code>):<br>
+          <code>admin&#64;adotapet.com</code><br>
+          <code>protetor1&#64;adotapet.com</code><br>
+          <code>adotante1&#64;adotapet.com</code>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

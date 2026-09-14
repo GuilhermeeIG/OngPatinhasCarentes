@@ -1,0 +1,139 @@
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #d9f2ee 0%, #fef0e7 100%);
+  padding: 40px 0 46px;
+  margin-bottom: 28px;
+}
+
+.hero__title {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+.hero__subtitle {
+  color: var(--muted);
+  margin-top: 8px;
+  font-size: 17px;
+  max-width: 620px;
+}
+
+.main {
+  padding-bottom: 60px;
+}
+
+/* ---------- Filtros ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  background: var(--card);
+  padding: 14px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.filters .f-nome,
+.filters p-select {
+  flex: 1 1 160px;
+}
+
+/* ---------- Grade de animais ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: .18s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.card__media {
+  height: 130px;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+}
+
+.card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card__title {
+  font-size: 19px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card__sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.card__desc {
+  font-size: 14px;
+  flex: 1;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card__guardian {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 48px 0;
+  font-size: 17px;
+}
+
+/* ---------- Diálogo de adoção ---------- */
+.adopt__title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.adopt__hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 12px;
+}
+
+.adopt textarea {
+  width: 100%;
+}
