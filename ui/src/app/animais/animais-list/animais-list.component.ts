@@ -45,6 +45,7 @@ export class AnimaisListComponent implements OnInit {
   readonly tamanhoPagina = 12;
   paginaAtual = 0;
   totalAnimais = 0;
+  carregando = false;
 
   filtroNome = '';
   filtroEspecie: string | null = null;
@@ -98,6 +99,7 @@ export class AnimaisListComponent implements OnInit {
   }
 
   list(): void {
+    this.carregando = true;
     this.animalService.list({
         nome: this.filtroNome,
         especie: this.filtroEspecie,
@@ -114,7 +116,8 @@ export class AnimaisListComponent implements OnInit {
         this.animais = result.content;
         this.totalAnimais = result.totalElements;
       })
-      .catch(error => this.errorHandler.handle(error));
+      .catch(error => this.errorHandler.handle(error))
+      .finally(() => this.carregando = false);
   }
 
   // Nova busca com os filtros atuais, sempre a partir da primeira página

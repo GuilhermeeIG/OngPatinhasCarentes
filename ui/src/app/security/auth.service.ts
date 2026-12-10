@@ -45,12 +45,12 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
-    try {
-      await firstValueFrom(
-        this.http.post(this.logoutUrl, null, { withCredentials: true, responseType: 'text' })
-      );
-    } catch (e) { /* mesmo se a API falhar, limpamos o token local */ }
+    // Limpa o token na hora: a pessoa sai mesmo se a API demorar ou falhar.
+    // O pedido à API (que apaga o cookie do refresh token) segue em segundo plano.
     this.clearAccessToken();
+    firstValueFrom(
+      this.http.post(this.logoutUrl, null, { withCredentials: true, responseType: 'text' })
+    ).catch(() => { /* sem problema: o token local já foi apagado */ });
   }
 
   // Retorna true quando não há token ou quando ele já expirou

@@ -87,7 +87,12 @@
     currentPageReportTemplate="{first} a {last} de {totalRecords}"
     (onPageChange)="mudarPagina($event)"></p-paginator>
 
-  <div class="empty" *ngIf="animais.length === 0">
+  <div class="empty" *ngIf="carregando && animais.length === 0" role="status">
+    <app-icon class="empty__icon" name="paw"></app-icon>
+    <span>Carregando animais... Na primeira visita do dia isso pode levar até 1 minuto.</span>
+  </div>
+
+  <div class="empty" *ngIf="!carregando && animais.length === 0">
     <app-icon class="empty__icon" name="paw"></app-icon>
     <span>Nenhum animal encontrado com esses filtros.</span>
   </div>
