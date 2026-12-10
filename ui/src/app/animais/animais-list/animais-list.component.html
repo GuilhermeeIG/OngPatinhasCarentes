@@ -1,0 +1,116 @@
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">Encontre um novo melhor amigo</h1>
+    <p class="hero__subtitle">
+      Conheça os animais resgatados por protetores e ONGs e dê a eles um lar cheio de amor.
+    </p>
+  </div>
+</section>
+
+<div class="container main">
+
+  <div class="filters" role="search" aria-label="Filtrar animais">
+    <label class="sr-only" for="filtro-nome">Nome do animal</label>
+    <input pInputText id="filtro-nome" type="search" class="f-nome" placeholder="Nome do animal"
+      [(ngModel)]="filtroNome" (keyup.enter)="filtrar()">
+
+    <p-select inputId="filtro-especie" ariaLabel="Espécie" [options]="especies" placeholder="Espécie (todas)"
+      [showClear]="true" [(ngModel)]="filtroEspecie"></p-select>
+
+    <p-select inputId="filtro-porte" ariaLabel="Porte" [options]="portes" placeholder="Porte (todos)"
+      [showClear]="true" [(ngModel)]="filtroPorte"></p-select>
+
+    <p-select inputId="filtro-situacao" ariaLabel="Situação" [options]="situacoes" placeholder="Situação (todas)"
+      [showClear]="true" [(ngModel)]="filtroStatus"></p-select>
+
+    <button pButton type="button" label="Filtrar" icon="pi pi-search" (click)="filtrar()"></button>
+    <button pButton type="button" label="Limpar" severity="secondary" (click)="limpar()"></button>
+
+    <a pButton *ngIf="podeCadastrar()" label="Novo animal" icon="pi pi-plus"
+      severity="warn" routerLink="/animais/novo"></a>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite">{{ totalAnimais }} animal(is) encontrado(s)</p>
+
+  <div class="grid">
+    <article class="card" *ngFor="let animal of animais">
+      <div class="card__media">
+        <img *ngIf="animal.photoUrl && !fotosComErro.has(animal.id)" class="card__photo"
+          [src]="animal.photoUrl" [alt]="'Foto de ' + animal.name" loading="lazy"
+          (error)="fotosComErro.add(animal.id)">
+        <app-icon *ngIf="!animal.photoUrl || fotosComErro.has(animal.id)" class="card__fallback" [name]="animal.species"></app-icon>
+      </div>
+
+      <div class="card__body">
+        <h2 class="card__title">
+          <span>{{ animal.name }}</span>
+          <span class="badge" [ngClass]="statusClass(animal.status)">{{ statusLabel(animal.status) }}</span>
+        </h2>
+
+        <div class="card__sub">
+          {{ especieLabel(animal.species) }}<span *ngIf="animal.breed"> · {{ animal.breed }}</span><span
+            *ngIf="animal.age != null"> · {{ animal.age }} ano(s)</span>
+        </div>
+
+        <p class="card__desc">{{ animal.description }}</p>
+
+        <div class="card__tags">
+          <span class="badge">{{ porteLabel(animal.size) }}</span>
+          <span class="badge">{{ animal.gender === 'MACHO' ? 'Macho' : 'Fêmea' }}</span>
+          <span class="badge badge--ok" *ngIf="animal.vaccinated">Vacinado</span>
+          <span class="badge badge--ok" *ngIf="animal.neutered">Castrado</span>
+        </div>
+
+        <div class="card__guardian" *ngIf="animal.guardian?.name">
+          Responsável: {{ animal.guardian.name }}
+        </div>
+
+        <div class="card__actions">
+          <button pButton *ngIf="podeAdotar(animal)" type="button" label="Adotar" icon="pi pi-heart"
+            severity="warn" size="small" [attr.aria-label]="'Adotar ' + animal.name"
+            (click)="abrirAdocao(animal)"></button>
+
+          <a pButton *ngIf="podeEditar(animal)" label="Editar" icon="pi pi-pencil"
+            severity="secondary" size="small" [attr.aria-label]="'Editar ' + animal.name"
+            [routerLink]="['/animais', animal.id]"></a>
+
+          <button pButton *ngIf="podeExcluir(animal)" type="button" label="Excluir" icon="pi pi-trash"
+            severity="danger" [outlined]="true" size="small" [attr.aria-label]="'Excluir ' + animal.name"
+            (click)="confirmRemoval(animal)"></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p-paginator *ngIf="totalAnimais > tamanhoPagina" [rows]="tamanhoPagina" [totalRecords]="totalAnimais"
+    [first]="paginaAtual * tamanhoPagina" [showCurrentPageReport]="true"
+    currentPageReportTemplate="{first} a {last} de {totalRecords}"
+    (onPageChange)="mudarPagina($event)"></p-paginator>
+
+  <div class="empty" *ngIf="animais.length === 0">
+    <app-icon class="empty__icon" name="paw"></app-icon>
+    <span>Nenhum animal encontrado com esses filtros.</span>
+  </div>
+
+</div>
+
+<p-dialog header="Solicitar adoção" [(visible)]="exibindoAdocao" [modal]="true"
+  [style]="{ width: '440px' }" [draggable]="false">
+  <div class="adopt" *ngIf="animalSelecionado">
+    <p class="adopt__title">
+      Adotar {{ animalSelecionado.name }}
+    </p>
+    <label class="adopt__hint" for="mensagem-adocao">Conte por que você é o lar ideal para esse pet (mínimo de 5 caracteres).</label>
+
+    <textarea pTextarea id="mensagem-adocao" rows="4" [(ngModel)]="mensagemAdocao" maxlength="300"
+      placeholder="Tenho um quintal grande e muito amor para dar..."></textarea>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <button pButton type="button" label="Cancelar" severity="secondary"
+      (click)="exibindoAdocao = false"></button>
+    <button pButton type="button" label="Enviar solicitação" icon="pi pi-send"
+      [disabled]="!mensagemAdocao || mensagemAdocao.trim().length < 5"
+      (click)="solicitarAdocao()"></button>
+  </ng-template>
+</p-dialog>

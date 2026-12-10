@@ -1,0 +1,4 @@
+# Copie para application-local.properties (mesma pasta do pom.xml) e ajuste.
+# O arquivo application-local.properties e ignorado pelo git.
+spring.datasource.username=root
+spring.datasource.password=troque-pela-sua-senha

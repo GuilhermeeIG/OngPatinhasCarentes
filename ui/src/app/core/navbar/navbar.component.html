@@ -1,0 +1,44 @@
+<header class="topbar">
+  <div class="container topbar__inner">
+
+    <a class="brand" routerLink="/animais">
+      <app-icon class="brand__logo" name="paw"></app-icon>
+      <span class="brand__name">Adota<strong>Pet</strong></span>
+    </a>
+
+    <button type="button" class="navbar-toggle"
+      [attr.aria-label]="displayingMenu ? 'Fechar menu' : 'Abrir menu'"
+      [attr.aria-expanded]="displayingMenu" aria-controls="menu-principal"
+      (click)="displayingMenu = !displayingMenu">
+      <i class="pi pi-bars" aria-hidden="true"></i>
+    </button>
+
+    <nav class="nav" id="menu-principal" aria-label="Principal" [class.is-open]="displayingMenu"
+      (keydown.escape)="displayingMenu = false">
+      <a class="nav__link" routerLink="/animais" routerLinkActive="is-active"
+        ariaCurrentWhenActive="page" (click)="displayingMenu = false">Animais</a>
+
+      <a class="nav__link" *ngIf="logado" routerLink="/solicitacoes" routerLinkActive="is-active"
+        ariaCurrentWhenActive="page" (click)="displayingMenu = false">Solicitações</a>
+
+      <a class="nav__link" *ngIf="podeGerenciarUsuarios" routerLink="/usuarios" routerLinkActive="is-active"
+        ariaCurrentWhenActive="page" (click)="displayingMenu = false">Usuários</a>
+    </nav>
+
+    <div class="auth">
+      <div class="user-badge" *ngIf="logado">
+        <span class="user-badge__avatar" aria-hidden="true">{{ inicial }}</span>
+        <div class="user-badge__info">
+          <span class="user-badge__name"><span class="sr-only">Usuário: </span>{{ userName }}</span>
+          <span class="user-badge__role">{{ userTypeLabel }}</span>
+        </div>
+      </div>
+
+      <a pButton *ngIf="!logado" label="Entrar" icon="pi pi-sign-in" routerLink="/login"></a>
+
+      <button pButton *ngIf="logado" type="button" label="Sair" icon="pi pi-sign-out"
+        severity="secondary" (click)="logout()"></button>
+    </div>
+
+  </div>
+</header>

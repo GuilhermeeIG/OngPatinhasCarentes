@@ -1,0 +1,24 @@
+<a class="skip-link" href="#conteudo" (click)="irParaConteudo($event)">Pular para o conteúdo</a>
+
+<app-navbar></app-navbar>
+
+<main id="conteudo" tabindex="-1" #conteudo>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    AdotaPet Web · API REST de proteção animal · Disciplina CJOWEB3
+  </div>
+</footer>
+
+<p-toast></p-toast>
+
+<p-confirmDialog header="Confirmação" icon="pi pi-question-circle" #confirmation>
+  <ng-template pTemplate="footer">
+    <button type="button" pButton icon="pi pi-check" label="Sim"
+      (click)="confirmation.accept()"></button>
+    <button type="button" pButton icon="pi pi-times" label="Não" severity="secondary"
+      (click)="confirmation.reject()"></button>
+  </ng-template>
+</p-confirmDialog>

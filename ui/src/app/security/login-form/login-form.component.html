@@ -1,0 +1,36 @@
+<div class="container">
+  <form autocomplete="on" #f="ngForm" novalidate (ngSubmit)="submit(f, user, password)">
+    <div class="p-grid p-fluid login">
+
+      <div class="p-col-12 title">
+        <app-icon class="logo" name="paw"></app-icon>
+        <h1>Adota<strong>Pet</strong></h1>
+        <p class="subtitle">Entre para adotar ou gerenciar animais.</p>
+      </div>
+
+      <div class="p-col-12" *ngIf="msg">
+        <div class="login-error" role="alert">{{ msg }}</div>
+      </div>
+
+      <div class="p-col-12">
+        <label for="login-email">E-mail</label>
+        <input pInputText id="login-email" type="email" name="user" autocomplete="username"
+          ngModel required #user #userModel="ngModel" [attr.aria-invalid]="userModel.invalid && userModel.dirty">
+        <app-message [control]="userModel" error="required" text="Informe o e-mail"></app-message>
+      </div>
+
+      <div class="p-col-12">
+        <label for="login-senha">Senha</label>
+        <input pInputText id="login-senha" type="password" name="password" autocomplete="current-password"
+          ngModel required #password #passwordModel="ngModel" [attr.aria-invalid]="passwordModel.invalid && passwordModel.dirty">
+        <app-message [control]="passwordModel" error="required" text="Informe a senha"></app-message>
+      </div>
+
+      <div class="p-col-12 actions">
+        <button pButton type="submit" label="Entrar"></button>
+        <a pButton severity="secondary" label="Cadastrar" routerLink="/usuarios/novo"></a>
+      </div>
+
+    </div>
+  </form>
+</div>

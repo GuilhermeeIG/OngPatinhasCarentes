@@ -1,0 +1,21 @@
+.not-found {
+  text-align: center;
+  padding: 64px 0 80px;
+}
+
+.not-found__icon {
+  font-size: 56px;
+  display: block;
+  color: var(--brand-dark);
+}
+
+.not-found h1 {
+  font-size: 26px;
+  letter-spacing: -.5px;
+  margin: 8px 0;
+}
+
+.not-found p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
