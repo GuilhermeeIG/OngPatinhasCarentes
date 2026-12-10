@@ -31,6 +31,8 @@ import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
+import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
 
 import com.nimbusds.jose.jwk.JWK;
@@ -105,6 +107,22 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .oauth2ResourceServer(oauth2 -> oauth2.jwt(withDefaults()));
         return http.build();
+    }
+
+    // Nas rotas públicas (vitrine, cadastro e login) o token é ignorado.
+    // Sem isso, um token vencido que ficou salvo no navegador faria a API
+    // responder 401 até no cadastro e na vitrine, que não exigem login.
+    @Bean
+    BearerTokenResolver bearerTokenResolver() {
+        DefaultBearerTokenResolver padrao = new DefaultBearerTokenResolver();
+        return request -> {
+            String metodo = request.getMethod();
+            String caminho = request.getRequestURI().substring(request.getContextPath().length());
+            boolean rotaPublica =
+                    ("GET".equals(metodo) && (caminho.equals("/animais") || caminho.startsWith("/animais/")))
+                    || ("POST".equals(metodo) && (caminho.equals("/usuarios") || caminho.startsWith("/auth/")));
+            return rotaPublica ? null : padrao.resolve(request);
+        };
     }
 
     @Bean

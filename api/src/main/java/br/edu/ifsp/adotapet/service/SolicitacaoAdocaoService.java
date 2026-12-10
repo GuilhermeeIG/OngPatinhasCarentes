@@ -72,11 +72,10 @@ public class SolicitacaoAdocaoService {
 		}
 		solicitacaoSaved.setStatus(status);
 
-		// Reflexo no animal conforme o andamento da solicitação
+		// Reflexo no animal conforme o andamento da solicitação:
+		// aprovada (ou concluída) -> o animal passa a constar como adotado na vitrine
 		Animal animal = solicitacaoSaved.getAnimal();
-		if(status == RequestStatus.APROVADA) {
-			animal.setStatus(AnimalStatus.EM_PROCESSO);
-		} else if(status == RequestStatus.CONCLUIDA) {
+		if(status == RequestStatus.APROVADA || status == RequestStatus.CONCLUIDA) {
 			animal.setStatus(AnimalStatus.ADOTADO);
 		} else if(status == RequestStatus.RECUSADA || status == RequestStatus.CANCELADA) {
 			animal.setStatus(AnimalStatus.DISPONIVEL);
