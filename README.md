@@ -33,7 +33,7 @@ npm start          # http://localhost:4200
 
 ## Publicação (deploy)
 
-- Site (Vercel): `https://TROQUE.vercel.app` _(preencher após publicar)_
+- Site (Vercel): `https://adotapet-hazel.vercel.app`
 - API (Render): `https://adotapet-api-o9my.onrender.com/swagger-ui/index.html`
 
 ```
