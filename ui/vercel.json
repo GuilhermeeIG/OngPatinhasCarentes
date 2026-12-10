@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://TROQUE-PELO-NOME-DA-API.onrender.com/:path*"
+      "destination": "https://adotapet-api-o9my.onrender.com/:path*"
     },
     {
       "source": "/(.*)",

@@ -34,7 +34,7 @@ npm start          # http://localhost:4200
 ## Publicação (deploy)
 
 - Site (Vercel): `https://TROQUE.vercel.app` _(preencher após publicar)_
-- API (Render): `https://TROQUE.onrender.com/swagger-ui/index.html` _(preencher após publicar)_
+- API (Render): `https://adotapet-api-o9my.onrender.com/swagger-ui/index.html`
 
 ```
 Navegador ---> Vercel (Angular) --/api--> Render (API Spring, Docker) ---> TiDB Cloud (MySQL)
@@ -69,7 +69,7 @@ Segredos (senha do banco, chave JWT) **nunca** vão para o repositório: só nas
 
 ### Front-end – Vercel
 
-1. Em `ui/vercel.json`, troque `TROQUE-PELO-NOME-DA-API` pelo endereço da API no Render.
+1. O `ui/vercel.json` aponta `/api/*` para a API no Render (`adotapet-api-o9my.onrender.com`).
 2. Projeto no Vercel: Framework **Angular**, **Root Directory `ui`**, Output Directory `dist/adotapet-ui/browser`.
 3. Depois do primeiro deploy, atualize `FRONT_URL` no Render com o endereço do Vercel.
 
